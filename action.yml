@@ -1,0 +1,57 @@
+name: 'Irrigating AI-Readiness & SEO PR Guard'
+author: 'Irrigating Intelligence'
+description: 'Fail PRs when /llms.txt, AI crawler robots.txt, OpenGraph, or Schema JSON-LD regress on docs or marketing sites.'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  url:
+    description: 'Preview or production URL to audit'
+    required: true
+  api_key:
+    description: 'Irrigating Intelligence API key (free 100-call key or paid plan)'
+    required: true
+  min_ai_score:
+    description: 'Minimum AI-Readiness score (0 to 100)'
+    required: false
+    default: '70'
+  require_llms_txt:
+    description: 'Fail if /llms.txt is missing'
+    required: false
+    default: 'true'
+  require_open_graph:
+    description: 'Fail if OpenGraph metadata is missing'
+    required: false
+    default: 'true'
+  require_json_ld:
+    description: 'Fail if Schema.org JSON-LD is missing'
+    required: false
+    default: 'false'
+  fail_on_blocked_bots:
+    description: 'Comma-separated AI bots that must not be blocked in robots.txt'
+    required: false
+    default: 'GPTBot,OAI-SearchBot,ClaudeBot,PerplexityBot'
+  github_token:
+    description: 'Optional GitHub token to post a PR scorecard comment'
+    required: false
+    default: ''
+  api_base:
+    description: 'Irrigating Intelligence API base URL'
+    required: false
+    default: 'https://irrigatingintelligence.com'
+outputs:
+  ai_score:
+    description: 'Computed AI-Readiness score (0-100)'
+  has_llms_txt:
+    description: 'Whether /llms.txt is present (true/false)'
+  has_open_graph:
+    description: 'Whether OpenGraph tags are present (true/false)'
+  has_json_ld:
+    description: 'Whether Schema.org JSON-LD is present (true/false)'
+  blocked_bots:
+    description: 'Comma-separated list of blocked required AI crawlers'
+  passed:
+    description: 'Whether all CI guard checks passed (true/false)'
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
